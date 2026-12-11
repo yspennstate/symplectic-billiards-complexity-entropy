@@ -1,0 +1,539 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+
+\title{Exponential complexity of a polygonal symplectic billiard and positive entropy in the stadium}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia
+(BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give two explicit examples of chaotic behaviour in planar symplectic billiards. The first is a strictly convex hexagon
+with integer vertices whose number of edge words of length $n$, taken over the regular orbits, is at least
+$2^{\lfloor(n-2)/22\rfloor}$. Two affine return maps on one rectangle of phase space form a horseshoe, and an exact
+rational computation verifies the inclusions. The second is the stadium formed by two unit half-discs joined by straight
+sides of length $20$. It has a compact invariant set of collision states on which the billiard map has topological
+entropy at least $(\log 2)/5$. The orbits in this set move between the two circular caps and never touch the straight
+sides. The construction uses only two arcs of the caps, so it also works in a convex table with smooth boundary of
+positive curvature that contains these arcs.
+\end{abstract}
+
+\section{Introduction}
+
+Symplectic billiards were introduced by Albers and Tabachnikov \cite{AT}. Let $P\subset\R^2$ be a convex body. The symplectic billiard map acts on ordered pairs $(x,y)$ of boundary points, which we call collision states: it
+sends $(x,y)$ to $(y,z)$, where $z$ is the
+other point of $\partial P$ on the line through $x$ parallel to the tangent line of $\partial P$ at $y$. The map
+preserves an area form on its phase space \cite{AT}. When $P$ is a polygon the tangent line at an interior point of an
+edge is the line of that edge, and the map is piecewise affine. Polygonal symplectic billiards were studied by Albers,
+Banhatti, Sadlo, Schwartz and Tabachnikov \cite{ABSST} and by Albers, Lander and Westermann \cite{ALW}; in some
+polygons every orbit is periodic \cite{ABSST,Ka2}.
+
+The list of open problems \cite{OP} contains two questions of Tabachnikov on these maps. The first asks to study the complexity of polygonal symplectic billiards. Label the edges of a polygon $P$; an orbit in the phase space (defined in Section~\ref{sec:branches}) that never
+hits a vertex then has a bi-infinite word, the sequence of edges it visits, and $p_P(n)$ denotes the number of distinct
+subwords of length $n$ of these words. For the usual polygonal billiard $p_P(n)$ grows subexponentially \cite{Kat,GT}. For hexagons with parallel opposite sides the symplectic billiard map is a local isometry in suitable coordinates
+\cite[Corollary~5.1 and Remark~5.1]{ABSST}, and piecewise isometries have zero topological entropy \cite{Bu}. The
+second question asks whether chaotic symplectic billiards exist in convex $C^1$-smooth domains, and \cite{OP} names the
+stadium as a natural candidate, with numerical evidence. Baracco, Bernardi and Gaiv\~ao \cite{BBG} proved that a
+generic $C^\infty$ strongly convex table has positive topological entropy. Their result does not exhibit a table, and
+the stadium is not strongly convex: its curvature vanishes on the straight sides and jumps at the four junctions.
+
+We give an explicit example for each question.
+
+\begin{theorem}\label{thm:hexagon}
+Let $H$ be the hexagon with vertices
+\[
+ (0,3),\quad (27,2),\quad (38,10),\quad (39,22),\quad (27,38),\quad (7,33)
+\]
+in counterclockwise order. For every $n\ge2$,
+\[
+ p_H(n)\ \ge\ 2^{\lfloor (n-2)/22\rfloor}.
+\]
+\end{theorem}
+
+\begin{theorem}\label{thm:stadium}
+Let $S$ be the stadium formed by the rectangle $[-10,10]\times[-1,1]$ and the two closed unit discs centred at
+$(\pm10,0)$. There is a compact set $K$ of collision states of $S$ such that $F(K)=K$, the restriction $F|_K$ of the
+symplectic billiard map is continuous, every point of every state in $K$ lies in the interior of one of the two
+circular caps, and the topological entropy of $F|_K$ is at least $(\log2)/5$.
+\end{theorem}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.09]
+\draw[thick] (0,3)--(27,2)--(38,10)--(39,22)--(27,38)--(7,33)--cycle;
+\foreach \p/\n/\a in {(0,3)/0/below left,(27,2)/1/below right,(38,10)/2/right,(39,22)/3/right,(27,38)/4/above,(7,33)/5/above left}
+  \fill \p circle (0.45) node[\a] {$v_{\n}$};
+\end{tikzpicture}
+\qquad\qquad
+\begin{tikzpicture}[scale=0.3]
+\draw[thick] (-10,-1)--(10,-1) arc (-90:90:1) --(-10,1) arc (90:270:1);
+\draw[dashed] (-10,-1)--(-10,1) (10,-1)--(10,1);
+\fill (10,0) circle (0.12) (-10,0) circle (0.12);
+\node[below] at (0,-1) {$20$};
+\end{tikzpicture}
+\caption{The hexagon $H$ of Theorem~\ref{thm:hexagon} and the stadium $S$ of Theorem~\ref{thm:stadium}, each drawn to
+its own scale. The caps of $S$ are the half-circles to the right and to the left of the dashed segments.}
+\label{fig:tables}
+\end{figure}
+
+Figure~\ref{fig:tables} shows the two tables. The proof of Theorem~\ref{thm:stadium} uses only two closed arcs of the caps and the convexity of the table, and the straight sides play no role
+(Remark~\ref{rem:arcs}). Replacing the straight sides by convex arcs of small positive curvature gives a smooth
+example.
+
+\begin{corollary}\label{cor:smooth}
+There is a convex domain with $C^\infty$ boundary of everywhere positive curvature whose symplectic billiard map has a
+compact invariant set on which its topological entropy is at least $(\log2)/5$.
+\end{corollary}
+
+Theorem~\ref{thm:hexagon} answers the complexity question in the strongest form allowed by the trivial bound
+$p_P(n)\le m^n$ for a polygon with $m$ edges: the growth can be exponential. The proof (Sections~\ref{sec:branches}
+to~\ref{sec:count}) finds a rectangle in one component of phase space and two return words whose affine return maps
+stretch the rectangle across itself horizontally and contract it vertically. The inequalities that make this work are
+strict and are checked in exact rational arithmetic, so the same bound holds for every hexagon whose vertices are close
+enough to those of $H$ (Remark~\ref{rem:open}).
+
+Theorem~\ref{thm:stadium} and Corollary~\ref{cor:smooth} are proved in Section~\ref{sec:stadium}. The theorem shows
+that the stadium has a horseshoe of the symplectic billiard map, and the corollary gives an explicit table in the class
+studied in \cite{BBG}. Whether the symplectic billiard of the stadium is chaotic in the measure-theoretic sense remains
+open (Section~\ref{sec:open}). The orbits we use visit only the caps,
+and the length $20$ of the straight sides enters through the fact that a chord between the two caps is then nearly
+horizontal.
+
+\section{Branches of a polygonal symplectic billiard}\label{sec:branches}
+
+Let $P$ be a convex polygon with vertices $v_0,\dots,v_{m-1}$ in counterclockwise order, indices taken modulo $m$, and
+assume that the interior angle at every vertex is less than $\pi$. Put $e_i=v_{i+1}-v_i$ and $q_i(s)=v_i+se_i$ for
+$0<s<1$, and write $\det$ for the determinant of two vectors of $\R^2$. Then $P$ lies in the half-plane
+$\det(e_i,p-v_i)\ge0$ of each edge, with equality only on edge $i$.
+
+The phase space of \cite{AT} consists of the pairs $(x,y)$ of boundary points whose positively oriented tangent vectors
+$T_x,T_y$ satisfy $\det(T_x,T_y)>0$. For a polygon and points in edge interiors $x=q_i(s)$, $y=q_j(t)$, this is the
+condition $\det(e_i,e_j)>0$, and we call $(i,j)$ a positive edge pair. On the corresponding product we use
+the coordinates $(s,t)\in(0,1)^2$.
+
+Let $(i,j)$ be a positive edge pair and $x=q_i(s)$. Since $\det(e_i,e_j)>0$, the ray $x+\lambda e_j$, $\lambda>0$,
+enters the interior of $P$, while the opposite ray leaves $P$ at once. Hence the line through $x$ parallel to $e_j$
+meets $\partial P$ in exactly one point $z\neq x$. If $z$ is an interior point of edge $k$, the ray leaves $P$ through
+edge $k$, so $\det(e_j,e_k)>0$, and solving $\det(e_j,z-x)=0$ gives
+\begin{equation}\label{eq:affine}
+ F\big(q_i(s),q_j(t)\big)=\big(q_j(t),q_k(u)\big),\qquad
+ u=\frac{\det(e_j,v_i-v_k)+s\det(e_j,e_i)}{\det(e_j,e_k)} .
+\end{equation}
+Conversely, if this value of $u$ lies in $(0,1)$, then $q_k(u)$ is a boundary point on that line other than $x$, so it is
+the point $z$. The new pair $(j,k)$ is again positive, and $u$ depends on $s$ only, with $du/ds<0$. In the same way the
+inverse map at $(y,z)$ uses the line through $z$ parallel to the edge of $y$ and the ray in direction $-e_j$, and its
+first coordinate depends on the second coordinate of $(y,z)$ only. A computation from \eqref{eq:affine} shows that the
+form $\det(e_i,e_j)\,ds\wedge dt$ on the product of $(i,j)$ is carried to the corresponding form on the product of
+$(j,k)$.
+
+An orbit is \emph{regular} if all its points, forward and backward, lie in edge interiors; by the discussion above every
+step of a regular orbit is then given by a formula \eqref{eq:affine}. For a finite sequence of edges $w_0,\dots,w_{\ell+1}$
+with all pairs $(w_r,w_{r+1})$ positive, the \emph{itinerary domain} of $w$ is the set of $(s,t)$ in the product of
+$(w_0,w_1)$ whose orbit visits $w_0,\dots,w_{\ell+1}$ with all collisions in edge interiors.
+
+\begin{lemma}\label{lem:regular}
+Every nonempty open subset of an itinerary domain contains the starting pair of a regular orbit.
+\end{lemma}
+
+\begin{proof}
+In the product of a positive pair $(i,j)$, the forward image hits a vertex only for finitely many values of $s$, one for
+each vertex, because the forward image depends on $s$ alone and the dependence is affine and nonconstant. Likewise the
+backward image hits a vertex only for finitely many values of $t$. Each step \eqref{eq:affine} is an invertible affine map
+that sends vertical lines to horizontal lines and horizontal lines to vertical lines. Pulling these finitely many lines
+back along the finitely many branches of each length, we see that the starting pairs whose orbit hits a vertex at some
+time, forward or backward, lie on countably many horizontal and vertical lines. This set has planar measure zero, so a
+nonempty open set contains a pair outside it, and the orbit of that pair is regular.
+\end{proof}
+
+\section{A horseshoe in the hexagon}\label{sec:horseshoe}
+
+Label the edges of $H$ by $0,\dots,5$, edge $0$ joining $(0,3)$ to $(27,2)$. For every edge $i$ and every vertex $v_j$
+not on it, $\det(e_i,v_j-v_i)\ge124$, so the listed points are in convex position, in counterclockwise order, and every
+interior angle is less than $\pi$. No two edges of $H$ are parallel.
+
+Work in the product of the positive pair $(0,2)$ and consider the rectangle $X\times Y$ with
+\[
+ X=\Big[\frac{91}{100},\frac{199}{200}\Big],\qquad Y=\Big[\frac45,\frac{99}{100}\Big],
+\]
+and the two edge words
+\[
+\begin{array}{c|c|c|c}
+ \nu & w_\nu & \text{steps } \ell_\nu & J_\nu\\ \hline
+ A & 0\,2\,3\,4\,5\,0\,3\,5\,1\,3\,5\,0\,3\,5\,0\,2 & 14 & [0.962,\,0.992]\\
+ B & 0\,2\,3\,4\,5\,0\,3\,5\,0\,2\,3\,4\,5\,0\,3\,5\,1\,3\,5\,0\,3\,5\,0\,2 & 22 & [0.926,\,0.946]
+\end{array}
+\]
+Each word begins and ends with the pair $0\,2$, consecutive letters form positive pairs, and $\ell_\nu$, the number of
+applications of $F$, is even. Following the word $w_\nu$ from $(s,t)$ by \eqref{eq:affine}, the collision parameters are
+$s_0=s$, $s_1=t$ and $s_{r+2}$ an affine function of $s_r$. Since $\ell_\nu$ is even, the return to the pair $(0,2)$ has
+the form $(s,t)\mapsto(g_\nu(s),h_\nu(t))$ with $g_\nu,h_\nu$ affine.
+
+\begin{lemma}\label{lem:returns}
+For $\nu\in\{A,B\}$, every collision parameter $s_r$, $0\le r\le\ell_\nu+1$, lies in $(0,1)$ on the closed rectangle
+$J_\nu\times Y$; the smallest distance from $s_r$ to $\{0,1\}$ there is $3702461/1370068500$ for $A$ and
+$300647986403/324015162660000$ for $B$. Moreover
+\begin{equation}\label{eq:crossings}
+ J_\nu\subset\operatorname{int}X,\qquad X\subset\operatorname{int}g_\nu(J_\nu),\qquad h_\nu(Y)\subset\operatorname{int}Y,
+\end{equation}
+and $g_\nu'h_\nu'=1$. Numerically, $g_A(J_A)\approx[0.9078,0.9967]$, $h_A(Y)\approx[0.8537,0.9178]$,
+$g_B(J_B)\approx[0.9080,0.9991]$ and $h_B(Y)\approx[0.9036,0.9454]$.
+\end{lemma}
+
+\begin{proof}
+All the data are rational, so these are finite exact computations; they are carried out by the script described in the
+section on code and data. Since each $s_r$ is affine in $(s,t)$, its extreme values on $J_\nu\times Y$ are attained at
+the four corners, and positivity of the minimum distance at the corners gives $0<s_r<1$ on the whole closed rectangle.
+By the discussion of Section~\ref{sec:branches} the formal composition of the branches \eqref{eq:affine} is then the
+actual map, collision by collision. The script computes each collision independently, by intersecting the line through
+the previous point with every edge of $H$, and checks that there is exactly one other boundary point and that it lies
+on the expected edge. The identity $g_\nu'h_\nu'=1$ is the invariance of the form $\det(e_0,e_2)\,ds\wedge dt$ under
+the return.
+\end{proof}
+
+\section{Counting words}\label{sec:count}
+
+We now concatenate the two returns of Lemma~\ref{lem:returns} in every order and count the resulting words.
+
+\begin{proof}[Proof of Theorem~\ref{thm:hexagon}]
+Fix $k\ge1$ and a sequence $\nu_1,\dots,\nu_k\in\{A,B\}$. By \eqref{eq:crossings}, $g_\nu^{-1}(\operatorname{int}X)
+\subset\operatorname{int}J_\nu\subset\operatorname{int}X$, so the set of $s\in\operatorname{int}J_{\nu_1}$ with
+$g_{\nu_{r-1}}\circ\dots\circ g_{\nu_1}(s)\in\operatorname{int}J_{\nu_r}$ for $r=2,\dots,k$ is a nonempty open interval.
+For $t\in\operatorname{int}Y$ every point $h_{\nu_r}\circ\dots\circ h_{\nu_1}(t)$ stays in $\operatorname{int}Y$. By
+Lemma~\ref{lem:returns}, every pair in the product of this interval with $\operatorname{int}Y$ follows the returns
+$\nu_1,\dots,\nu_k$ in turn with all collisions in edge interiors, so the concatenated itinerary domain contains a
+nonempty open set. Lemma~\ref{lem:regular} gives a regular orbit with this itinerary. Its word begins with the
+concatenation of $w_{\nu_1},\dots,w_{\nu_k}$, in which consecutive words share their common pair $0\,2$.
+
+The words $w_A$ and $w_B$ agree in their first eight letters and differ in the ninth. Take two different sequences and
+let $r$ be the first index where they differ. Both concatenations reach the start of the $r$-th return at the same time,
+at most $22(r-1)\le22(k-1)$, and they differ eight letters later. Hence the $2^k$ sequences give $2^k$ different words of
+length $22(k-1)+9\le22k+2$, and therefore $2^k$ different words of every length $n\ge22k+2$. Taking
+$k=\lfloor(n-2)/22\rfloor$ proves the theorem when $n\ge24$; for $2\le n<24$ the bound is $p_H(n)\ge1$.
+\end{proof}
+
+\begin{remark}\label{rem:periodic}
+Every finite sequence $\nu_1,\dots,\nu_k$ is also realised by a periodic orbit. The composite
+$g_{\nu_1}^{-1}\circ\dots\circ g_{\nu_k}^{-1}$ maps $X$ into its interior and $h_{\nu_k}\circ\dots\circ h_{\nu_1}$ maps $Y$
+into its interior, so each has a fixed point, and the pair of the two fixed points returns to itself after the returns
+$\nu_1,\dots,\nu_k$. All its collisions are in edge interiors, so it is a regular periodic orbit. 
+\end{remark}
+
+\begin{remark}\label{rem:open}
+The determinants $\det(e_i,e_j)$ entering \eqref{eq:affine}, the margins of Lemma~\ref{lem:returns} and the inclusions
+\eqref{eq:crossings} depend continuously on the vertices and are strict. Hence every hexagon whose vertices are close
+enough to those of $H$ satisfies the same bound, so exponential complexity holds on a nonempty open set of hexagons.
+The limit $\lambda(P)=\lim_n n^{-1}\log p_P(n)$ exists for every polygon since $p_P$ is submultiplicative, and
+Theorem~\ref{thm:hexagon} gives $\lambda(H)\ge(\log2)/22$.
+\end{remark}
+
+\section{A horseshoe in the stadium}\label{sec:stadium}
+
+The boundary of $S$ consists of the two straight sides and the two caps, which we parametrise by
+\[
+ p_\sigma(\theta)=\sigma\,(10+\cos\theta,\ \sin\theta),\qquad \sigma\in\{1,-1\},\quad |\theta|<\frac\pi2 ;
+\]
+$\sigma=1$ is the right cap and $\sigma=-1$ the left one. The tangent line at $p_\sigma(\theta)$ has direction
+$(-\sin\theta,\cos\theta)$ for both caps. A chord is a segment joining two boundary points. Two facts about chords are
+used.
+
+(a) Let $u\ne v$ and $\psi=\frac{u+v}2$. The chord from $p_\sigma(u)$ to $p_\sigma(v)$ on one cap is a nonzero
+multiple of $(-\sin\psi,\cos\psi)$, so it is parallel to the tangent at $p_{\sigma'}(\psi)$ for either cap $\sigma'$.
+
+(b) A chord from $p_1(u)$ to $p_{-1}(v)$ has slope
+\begin{equation}\label{eq:slope}
+ \frac{\sin u+\sin v}{D(u,v)},\qquad D(u,v)=20+\cos u+\cos v\in[20,22].
+\end{equation}
+
+\subsection*{Blocks}
+Let $\Omega=\{2,4\}^{\Z}$ and $\ell=(\ell_j)_{j\in\Z}\in\Omega$. The orbit attached to $\ell$ is a concatenation of
+blocks. Block $j$ consists of the point $p_1(a_j)$ near the bottom of the right cap, the point $p_1(b_j)$ near its top,
+and a run of $\ell_j-1$ points that alternate between the caps, after which block $j+1$ starts. Write
+\[
+ a_j=-\frac\pi2+L_j,\qquad b_j=\frac\pi2-H_j,
+\]
+and for $0\le k\le\ell_j$ put
+\begin{equation}\label{eq:run}
+ \theta_{j,k}=\Big(1-\frac k{\ell_j}\Big)b_j+\frac k{\ell_j}a_{j+1},\qquad Q_{j,k}=p_{(-1)^k}(\theta_{j,k}),
+\end{equation}
+so that $Q_{j,0}=p_1(b_j)$ and $Q_{j,\ell_j}=p_1(a_{j+1})$, since $\ell_j$ is even. The orbit is
+\[
+ \dots,\ p_1(a_j),\ Q_{j,0},\ Q_{j,1},\ \dots,\ Q_{j,\ell_j-1},\ p_1(a_{j+1}),\ Q_{j+1,0},\ \dots
+\]
+with $1+\ell_j$ collisions in block $j$.
+
+For each run point $Q_{j,k}$, $0<k<\ell_j$, its two neighbours lie on the other cap, and $\theta_{j,k}$ is the mean of
+their parameters; by (a) the chord between the neighbours is parallel to the tangent at $Q_{j,k}$. Two conditions per
+block remain, at the points $p_1(a_j)$ and $p_1(b_j)=Q_{j,0}$, whose two neighbours lie on different caps. At $p_1(a_j)$ the tangent has slope $\tan L_j$, and the
+neighbours are $Q_{j-1,\ell_{j-1}-1}$ on the left cap and $Q_{j,0}=p_1(b_j)$. At $p_1(b_j)$ the tangent has slope
+$-\tan H_j$, and the neighbours are $p_1(a_j)$ and $Q_{j,1}$ on the left cap. With $v_j=\theta_{j-1,\ell_{j-1}-1}$ and
+$u_j=\theta_{j,1}$, \eqref{eq:slope} turns the two conditions into
+\begin{equation}\label{eq:fixed}
+ L_j=\arctan\frac{\sin v_j+\cos H_j}{D(v_j,b_j)},\qquad
+ H_j=\arctan\frac{\cos L_j-\sin u_j}{D(a_j,u_j)} .
+\end{equation}
+
+\subsection*{The contraction}
+Let $\delta=1/10$ and let $X_\delta$ be the set of sequences $(L_j,H_j)_{j\in\Z}$ with $0\le L_j,H_j\le\delta$, with the
+supremum distance; it is complete. For $\ell\in\Omega$ let $\Phi_\ell$ be the map defined by the right-hand sides of
+\eqref{eq:fixed}.
+
+When all deviations vanish, $\theta_{j,k}=\frac\pi2-\frac{k\pi}{\ell_j}$, and both numerators in \eqref{eq:fixed} equal
+$1-\cos(\pi/r)$ for the relevant run length $r\in\{2,4\}$, which is $1$ or $1-\frac{\sqrt2}2>\frac14$. On $X_\delta$
+each angle in \eqref{eq:run} differs from its value at zero deviation by at most $\delta$, being a convex combination of
+two such angles, and sine and cosine are $1$-Lipschitz. So each numerator lies in $[\frac14-2\delta,2]=[\frac1{20},2]$
+and each denominator in $[20,22]$. Hence $\Phi_\ell$ maps $X_\delta$ into the set where every coordinate lies in
+$[\eta,\arctan\frac1{10}]$, with $\eta=\arctan\frac1{440}>0$ and $\arctan\frac1{10}<\delta$.
+
+Every numerator $N$ and denominator $D$ in \eqref{eq:fixed} changes by at most $2e$ when the input changes by $e$ in the
+supremum distance. Therefore
+\[
+ \Big|\frac ND-\frac{N'}{D'}\Big|\le\frac{|N-N'|}{D}+\frac{|N'|\,|D-D'|}{DD'}\le\frac{2e}{20}+\frac{2\cdot2e}{20^2}
+ =\frac{11}{100}\,e,
+\]
+and since $\arctan$ is $1$-Lipschitz, $\Phi_\ell$ is a contraction with constant $11/100$. Let $w(\ell)\in X_\delta$ be
+its fixed point.
+
+\subsection*{The orbits are billiard orbits}
+Fix $\ell$ and the fixed point $w(\ell)$, and build the sequence of points above. Every numerator in \eqref{eq:fixed} is at least
+$1-\frac{\sqrt2}2-2\delta>\frac1{20}$, so $L_j,H_j>\eta$ and all parameters lie in the open interval
+$(-\frac\pi2+\eta,\frac\pi2-\eta)$. Hence all points lie in the open caps, and the horizontal coordinate of a point of the
+right cap is greater than $10$ while that of a point of the left cap is less than $-10$. At such a point $p$ the tangent
+line meets $S$ only at $p$: its outward normal has nonzero horizontal component, so the corresponding linear functional
+attains its maximum over $S$ at $p$ alone. Let $P,Q,R$ be three consecutive points of the sequence. The points $P$ and
+$R$ are distinct, since they lie on opposite caps or on one cap with different parameters, and by (a), \eqref{eq:fixed}
+and the choice of $w(\ell)$ the chord $PR$ is parallel to the tangent line at $Q$. The line through $P$ and $R$ is not
+the tangent line at $P$, which meets $S$ only at $P$, so it enters the interior of $S$ at $P$ and meets $\partial S$ in
+exactly one more point, namely $R$. Hence $F(P,Q)=(Q,R)$, and the sequence is an orbit of $F$.
+
+The orbit lies in the phase space of \cite{AT}. Measure the direction of the outward normal by its angle; along a chord
+from a point to the next one this angle increases by $b_j-a_j\in(0,\pi)$ on the chord from $p_1(a_j)$ to $p_1(b_j)$,
+and by $\pi-(b_j-a_{j+1})/\ell_j\in(0,\pi)$ on each chord of a run, because the outward normals at $p_1(\theta)$ and
+$p_{-1}(\theta)$ point in opposite directions.
+
+\subsection*{The invariant set}
+Number the collisions of the orbit of $\ell$ so that $P_0(\ell)=p_1(a_0)$, and let $Z_i(\ell)=(P_i(\ell),P_{i+1}(\ell))$.
+The first block has $r(\ell)=1+\ell_0\in\{3,5\}$ collisions. Each coordinate of $w(\ell)$ depends continuously on $\ell$
+in the product topology: the $q$-th iterate of $\Phi_\ell$ started at $0$ depends, in each coordinate, on finitely many
+symbols of $\ell$, and it is within $\delta(11/100)^q$ of $w(\ell)$. Hence each $Z_i$ is continuous on the closed and
+open set $\{\ell:i<r(\ell)\}$, and
+\[
+ K=\bigcup_{i=0}^{4}\{Z_i(\ell):\ \ell\in\Omega,\ i<r(\ell)\}
+\]
+is compact. Uniqueness of the fixed point gives $w(\sigma\ell)$ as the shift of $w(\ell)$ by one block, where
+$(\sigma\ell)_j=\ell_{j+1}$, so $F(Z_{r(\ell)-1}(\ell))=Z_0(\sigma\ell)$ and $F(K)\subset K$. Every $Z_i(\ell)$ with
+$i>0$ is the image of $Z_{i-1}(\ell)$, and $Z_0(\ell)$ is the image of the last state of the first block of
+$\sigma^{-1}\ell$; so $F(K)=K$. The map $F$ is continuous on $K$: the line through the first point parallel to the
+tangent at the second varies continuously, and its second intersection with an open cap is transversal and varies
+continuously by the implicit function theorem.
+
+\begin{proof}[Proof of Theorem~\ref{thm:stadium}]
+For a state $Z\in K$ write $d$ for the Euclidean distance of $\R^4$ between states, and let $s_n(\epsilon)$ be the largest
+number of states in $K$ whose orbits are pairwise $\epsilon$-separated at some time $0\le i<n$. Let $m\ge1$. For each
+word of length $m$ in $\{2,4\}$ choose a code $\ell$ that carries this word at the positions $0,\dots,m-1$ and has
+$\ell_j=2$ elsewhere, and take the state $Z_0(\ell)$. For two different words let $j$ be the first position where they
+differ; block $j$ starts at the same time $I=\sum_{h<j}(1+\ell_h)\le5(m-1)$ in both orbits. At time $I+4$ the orbit with
+$\ell_j=2$ is at $p_1(b_{j+1})$, on the right cap, and the orbit with $\ell_j=4$ is at $Q_{j,3}$, on the left cap.
+Their first points differ by more than $20$ in the horizontal coordinate, so the two states are $20$-separated at the
+time $I+4\le5m-1$. Thus $s_{5m}(\epsilon)\ge2^m$ for every $\epsilon\le20$, and
+\[
+ h_{\mathrm{top}}(F|_K)=\lim_{\epsilon\to0}\limsup_{n\to\infty}\frac1n\log s_n(\epsilon)\ \ge\ \frac{\log 2}5 .
+\]
+\end{proof}
+
+\begin{remark}
+The separation argument uses only the bound that every block has at most five collisions. The entropy of $F|_K$ can be
+computed exactly. Two consecutive points of an orbit lie on the right cap only for the pairs $p_1(a_j),p_1(b_j)$, and a
+state determines its whole orbit, since $F$ is invertible. Hence the state $Z_i(\ell)$ determines $\ell$ and $i$, and
+$(\ell,i)\mapsto Z_i(\ell)$ is a continuous bijection from a compact space onto $K$. So $F|_K$ is topologically
+conjugate to the tower over the full shift on $\{2,4\}$ with heights $3$ and $5$, whose topological entropy is
+$\log\lambda$, where $\lambda\approx1.194$ is the positive root of $\lambda^{-3}+\lambda^{-5}=1$.
+\end{remark}
+
+\begin{remark}\label{rem:arcs}
+Let $\eta=\arctan\frac1{440}$ and let $A_\sigma=\{p_\sigma(\theta):|\theta|\le\frac\pi2-\eta\}$ for $\sigma=\pm1$. All
+points of all orbits used above lie in the relative interiors of $A_1$ and $A_{-1}$, and the proof uses the table only through two facts: its
+boundary contains $A_1\cup A_{-1}$, and at each point of these arcs the tangent line meets the table only at that point.
+Indeed, the equations \eqref{eq:fixed} and the contraction involve only points of the arcs, and the verification that the
+sequences are billiard orbits uses only these two facts and convexity: near a relative interior point of one of the arcs the boundary of the table is that arc, so the
+tangent line is the only supporting line there, and any other line through the point meets the boundary of the table
+in exactly one other point. Consecutive points of an orbit have
+nonparallel tangents, by the computation of the normal angles above. Hence Theorem~\ref{thm:stadium} holds for every
+compact convex set with these two properties.
+\end{remark}
+
+\begin{proof}[Proof of Corollary~\ref{cor:smooth}]
+We describe a closed convex curve by its radius of curvature $r(\varphi)>0$ as a function of the angle $\varphi$ of the
+outward normal. The point with normal angle $\varphi$ is then
+$\gamma(\varphi)=\gamma(\varphi_0)+\int_{\varphi_0}^{\varphi}r(\psi)(-\sin\psi,\cos\psi)\,d\psi$, and the curve closes
+up when $\int_0^{2\pi}r(\psi)(-\sin\psi,\cos\psi)\,d\psi=0$. The arc $A_1$ is the part of the circle of radius $1$
+centred at $(10,0)$ with normal angles in $[-\frac\pi2+\eta,\frac\pi2-\eta]$, and $A_{-1}$ is the part of the circle of
+radius $1$ centred at $(-10,0)$ with normal angles in $[\frac\pi2+\eta,\frac{3\pi}2-\eta]$. Let $G_+$ and $G_-$ be the
+open intervals of length $2\eta$ centred at $\frac\pi2$ and $\frac{3\pi}2$.
+
+Choose a $C^\infty$ function $\beta\ge0$ on the circle of angles, not identically zero, supported in $G_+\cup G_-$,
+with $\beta(\frac\pi2+x)=\beta(\frac\pi2-x)=\beta(\frac{3\pi}2+x)=\beta(\frac{3\pi}2-x)$, and put
+\[
+ r=1+c\beta,\qquad c=\frac{20}{\int_{G_+}\beta(\psi)\sin\psi\,d\psi}>0 .
+\]
+Start at the upper end $(10+\sin\eta,\cos\eta)$ of $A_1$, with normal angle $\frac\pi2-\eta$. Across $G_+$ the second
+coordinate changes by $\int_{G_+}r(\psi)\cos\psi\,d\psi=0$, since $r$ is even and $\cos$ is odd about $\frac\pi2$, and
+the first coordinate changes by $-\int_{G_+}r(\psi)\sin\psi\,d\psi=-2\sin\eta-20$. So the curve reaches
+$(-10-\sin\eta,\cos\eta)$, the upper end of $A_{-1}$, with normal angle $\frac\pi2+\eta$, and on
+$[\frac\pi2+\eta,\frac{3\pi}2-\eta]$, where $r=1$, it follows $A_{-1}$. In the same way it crosses $G_-$ from the lower
+end of $A_{-1}$ to the lower end $(10+\sin\eta,-\cos\eta)$ of $A_1$ and then follows $A_1$, so it is closed. Since
+$r$ is $C^\infty$ and $1\le r\le1+c\max\beta$, the curve is $C^\infty$ with curvature $1/r$ bounded below by a positive
+constant, and it bounds a strictly convex domain $T$. Strict convexity gives the second property of
+Remark~\ref{rem:arcs}, so Theorem~\ref{thm:stadium} holds for $T$.
+\end{proof}
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item \emph{Which polygons have exponential complexity?} Theorem~\ref{thm:hexagon} and Remark~\ref{rem:open} give an
+open set of hexagons, and \cite{ABSST,Ka2} give polygons in which every orbit is periodic. Is exponential growth of
+$p_P(n)$ generic among convex polygons with at least five vertices? Our proof needs a rectangle and two returns found
+by an exact computation for one hexagon and gives no criterion; a criterion would have to detect a pair of returns
+whose affine maps cross each other as in \eqref{eq:crossings}.
+\item \emph{Quadrilaterals and pentagons.} Does some convex quadrilateral or pentagon have exponential complexity? For a
+triangle the next edge is determined by the previous two, so every word is periodic and $p_P(n)$ is bounded. In a convex polygon with $m$ edges a positive pair has at most $m-2$ possible successors, so each step of a
+quadrilateral branches at most in two ways, and we do not know whether two returns as in \eqref{eq:crossings} can
+exist with so few branches.
+\item \emph{All stadia.} Does the symplectic billiard of every stadium have positive topological entropy? The
+contraction of Section~\ref{sec:stadium} needs the slopes of chords between the caps to be small compared with the
+numerators $1-\cos(\pi/r)$, which holds when the straight sides are long; for short sides the chords are steep, the
+junction equations \eqref{eq:fixed} no longer contract, and a different coding, possibly using the straight sides, would
+be needed.
+\item \emph{Measure-theoretic chaos.} Is the symplectic billiard map of the stadium ergodic, or at least of positive
+metric entropy, with respect to its invariant area form? The set $K$ has zero area, and the argument says nothing
+about typical orbits. Numerical evidence for chaos is mentioned in \cite{OP}; a proof would presumably need a cone field,
+as in Bunimovich's proof for the ordinary stadium billiard \cite{Bun}, and the symplectic billiard has no evident
+analogue of the defocusing mechanism used there.
+\item \emph{Larger horseshoes in smooth tables.} The table of Corollary~\ref{cor:smooth} has a horseshoe of entropy at
+least $(\log2)/5$. How large can the topological entropy of the symplectic billiard map of a $C^\infty$ strongly convex
+table of given diameter and minimal curvature be? Our construction uses two symbols, the run lengths $2$ and $4$. A run of length $r$ needs
+$\arctan\frac1{10}<\delta<\frac12\big(1-\cos\frac\pi r\big)$ in the estimates of Section~\ref{sec:stadium}, which
+fails for $r\ge6$ since $\frac12(1-\cos\frac\pi6)<0.07$; more symbols therefore need a longer distance between the arcs,
+which makes the cross-cap chords flatter.
+\end{enumerate}
+
+\section*{Code and data availability}
+No computation is needed for the proof of Theorem~\ref{thm:stadium}. The proof of Theorem~\ref{thm:hexagon} uses the
+exact rational computation of Lemma~\ref{lem:returns}, carried out by the script \texttt{check\_billiards.py} (Python~3,
+standard library only). For the hexagon it checks convexity and the minimum determinant $124$, follows both words from
+the four corners of $J_\nu\times Y$ collision by collision, finding each collision by intersecting the line with every
+edge, and checks the margins, the inclusions \eqref{eq:crossings}, the identity $g_\nu'h_\nu'=1$ and the first index
+where $w_A$ and $w_B$ differ. For the stadium it computes, in floating point, the fixed point of \eqref{eq:fixed} for
+several periodic codes and compares every collision with the billiard map computed directly from intersections of lines
+with the circles and the straight sides; this part illustrates Section~\ref{sec:stadium} and is not used in the proof.
+Its output is \texttt{CHECK.log}. Both are distributed with the source files at
+\url{https://github.com/yspennstate/symplectic-billiards-complexity-entropy}. The work used Math
+Brain~\cite{MathBrainRepo}.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics; the author chose the
+project and its list of problems, from which the two questions of Tabachnikov in \cite{OP} were taken. Six AI sessions
+worked on it: four OpenAI Codex sessions (model gpt-6.2-sol) and two Claude Opus 5.5 (Anthropic) sessions, one of which
+consulted a second Claude model acting as reviewer. One Codex session gave the hexagon, the two return words and the
+proof of Theorem~\ref{thm:hexagon}, and another Codex session refereed it and recomputed the returns. A third Codex
+session gave the construction and proof of Theorem~\ref{thm:stadium}, and a fourth refereed it. One Claude session
+checked both proofs by hand, proved Remark~\ref{rem:arcs}, Corollary~\ref{cor:smooth} and the exact value of the entropy
+of $F|_K$, wrote an independent exact check of the hexagon and the numerical check of the stadium, and wrote the present
+text and the open problems. The other Claude session checked the proofs and the citations against the
+sources (the arXiv records and the publishers' pages). The script \texttt{check\_billiards.py} was run and its output is
+in the repository; its exact part verifies the inequalities of Lemma~\ref{lem:returns}, and its stadium part is a
+numerical illustration that no proof uses. The two referees and the hand checks agreed on every step, and the proofs given here are the hand-checked versions. The questions are due to Tabachnikov \cite{OP}; symplectic billiards and their phase space are those of Albers and
+Tabachnikov \cite{AT}; the theorem of Baracco, Bernardi and Gaiv\~ao \cite{BBG} gives positive entropy for generic
+smooth strongly convex tables, and the explicit hexagon, stadium and smooth table above are new. No proof assistant was
+used. The human author directed and authorized the final release of this paper, stands
+behind every mathematical claim, citation and any remaining error, and assumes full and sole scholarly responsibility.
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\section*{Acknowledgments}
+This work was done by multiple AI agents, Claude (Anthropic) and Codex (OpenAI), connected to Math
+Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain
+paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs,
+by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its
+education credits program (credit 530550103).
+
+\begin{thebibliography}{99}
+
+\bibitem{AT}
+P.~Albers and S.~Tabachnikov, \emph{Introducing symplectic billiards}, Adv.\ Math.\ \textbf{333} (2018), 822--867.
+\url{https://doi.org/10.1016/j.aim.2018.05.037}
+
+\bibitem{ABSST}
+P.~Albers, G.~Banhatti, F.~Sadlo, R.~E.~Schwartz and S.~Tabachnikov, \emph{Polygonal symplectic billiards}, J.\ Exp.\
+Math.\ \textbf{1} (2025), no.~1, 1--22. \url{https://doi.org/10.56994/jxm.001.001.001}; arXiv:1912.09404. Numbered statements are cited from the
+arXiv version.
+
+\bibitem{ALW}
+P.~Albers, F.~Lander and J.~M.~Westermann, \emph{Symplectic billiards for pairs of polygons}, preprint, 2024,
+arXiv:2402.12244.
+
+\bibitem{OP}
+B.~Albach, J.-F.~Barraud, M.~Bialy, J.~Bimmermann, A.~Ch\'avez C\'aliz, M.~Damian, L.~Deschamps, U.~Hryniewicz,
+V.~Humili\`ere, B.~Khesin, L.~Maier, A.~Moreno, A.~Oancea, O.~Paris-Romaskevich, A.~Sorrentino and S.~Tabachnikov,
+\emph{Open problems in billiards and quantitative symplectic geometry}, preprint, 2026, arXiv:2602.12896.
+
+\bibitem{BBG}
+L.~Baracco, O.~Bernardi and J.~P.~Gaiv\~ao, \emph{Generic properties of planar symplectic billiards}, preprint, 2026,
+arXiv:2607.21223.
+
+\bibitem{Bun}
+L.~A.~Bunimovich, \emph{On the ergodic properties of nowhere dispersing billiards}, Comm.\ Math.\ Phys.\ \textbf{65}
+(1979), 295--312. \url{https://doi.org/10.1007/BF01197884}
+
+\bibitem{Bu}
+J.~Buzzi, \emph{Piecewise isometries have zero topological entropy}, Ergodic Theory Dynam.\ Systems \textbf{21} (2001),
+1371--1377. \url{https://doi.org/10.1017/S0143385701001651}
+
+\bibitem{GT}
+E.~Gutkin and S.~Tabachnikov, \emph{Complexity of piecewise convex transformations in two dimensions, with applications
+to polygonal billiards on surfaces of constant curvature}, Mosc.\ Math.\ J.\ \textbf{6} (2006), 673--701. \url{https://doi.org/10.17323/1609-4514-2006-6-4-673-701}
+
+\bibitem{Ka2}
+S.~Kang, \emph{Every symplectic billiard orbit in a Penthouse is periodic}, Zenodo, 2026.
+\url{https://doi.org/10.5281/zenodo.24810695}
+
+\bibitem{Kat}
+A.~Katok, \emph{The growth rate for the number of singular and periodic orbits for a polygonal billiard}, Comm.\ Math.\
+Phys.\ \textbf{111} (1987), 151--160. \url{https://doi.org/10.1007/BF01239021}
+
+\bibitem{MathBrainRepo}
+Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, October 2026.
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}
+
+\bibitem{BrainFramework}
+Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,17 @@
+min det(e_i, v_j - v_i) over non-incident vertices: 124
+A: 16 letters, 14 updates, min margin 3702461/1370068500 = 2.702e-03
+   g(J) = [0.907799, 0.996740]  h(Y) = [0.853699, 0.917786]
+B: 24 letters, 22 updates, min margin 300647986403/324015162660000 = 9.279e-04
+   g(J) = [0.908038, 0.999072]  h(Y) = [0.903632, 0.945375]
+words first differ at index 8
+A: g' = -202404397/68271210, h' = -68271210/202404397, product 1
+B: g' = -2949639277481/648030325320, h' = -648030325320/2949639277481, product 1
+Hexagon checks passed.
+code (2,): period 3, deviations in [0.047423, 0.047423], max error 9.36e-13
+code (4,): period 5, deviations in [0.014371, 0.014371], max error 9.36e-13
+code (2, 4): period 8, deviations in [0.014298, 0.047546], max error 1.02e-12
+code (2, 2, 4): period 11, deviations in [0.014298, 0.047549], max error 1.72e-12
+code (4, 4, 2, 4, 2): period 21, deviations in [0.014297, 0.047546], max error 1.72e-12
+code (2, 4, 4, 2, 2, 2, 4): period 27, deviations in [0.014297, 0.047549], max error 1.72e-12
+Stadium checks passed.
+All checks passed.
