@@ -1,6 +1,10 @@
 # Exponential complexity of a polygonal symplectic billiard and positive entropy in the stadium
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25107982.svg)](https://doi.org/10.5281/zenodo.25107982)
+
 Yitzchak Shmalo (Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem)
+
+Archived on Zenodo: https://doi.org/10.5281/zenodo.25107982
 
 ## Abstract
 
